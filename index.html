@@ -4,15 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>わたしの読書ノート</title>
 
     <style>
-
-        /* ====================================
-           ページ全体の設定
-        ==================================== */
-
         :root {
             --background: #f7f5ef;
             --green: #426653;
@@ -34,18 +28,12 @@
             margin: 0;
             background-color: var(--background);
             color: var(--text);
-            font-family:
-                "Hiragino Kaku Gothic ProN",
-                "Yu Gothic",
-                "Meiryo",
-                sans-serif;
+            font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
             font-size: 18px;
             line-height: 1.8;
         }
 
-        button,
-        input,
-        textarea {
+        button, input, select, textarea {
             font-family: inherit;
         }
 
@@ -54,9 +42,7 @@
             touch-action: manipulation;
         }
 
-        button:focus-visible,
-        input:focus-visible,
-        textarea:focus-visible {
+        button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
             outline: 3px solid #8db39a;
             outline-offset: 3px;
         }
@@ -70,10 +56,7 @@
             display: none !important;
         }
 
-        /* ====================================
-           ヘッダー
-        ==================================== */
-
+        /* ヘッダー */
         header {
             background-color: var(--green);
             color: white;
@@ -88,10 +71,7 @@
         }
 
         header h1 {
-            font-family:
-                "Hiragino Mincho ProN",
-                "Yu Mincho",
-                serif;
+            font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
             font-size: clamp(27px, 5vw, 40px);
             font-weight: 600;
             letter-spacing: 0.08em;
@@ -105,19 +85,13 @@
             margin: 0;
         }
 
-        /* ====================================
-           メイン部分
-        ==================================== */
-
+        /* メイン */
         main {
             width: min(1100px, 92%);
             margin: 35px auto 60px;
         }
 
-        /* ====================================
-           読書冊数
-        ==================================== */
-
+        /* 読書冊数 */
         .counter {
             display: flex;
             align-items: center;
@@ -138,10 +112,7 @@
             font-family: Georgia, serif;
         }
 
-        /* ====================================
-           入力フォーム
-        ==================================== */
-
+        /* 入力フォーム */
         .form-box {
             max-width: 720px;
             margin: 0 auto 50px;
@@ -178,6 +149,9 @@
         }
 
         input[type="text"],
+        input[type="url"],
+        input[type="search"],
+        select,
         textarea {
             display: block;
             width: 100%;
@@ -191,26 +165,25 @@
             transition: 0.2s;
         }
 
-        input[type="text"]:focus,
-        textarea:focus {
+        input:focus, select:focus, textarea:focus {
             background-color: white;
             border-color: var(--green);
         }
 
-        input::placeholder,
-        textarea::placeholder {
+        input::placeholder, textarea::placeholder {
             color: #96968e;
         }
 
         textarea {
-            min-height: 150px;
+            min-height: 140px;
             resize: vertical;
         }
 
-        /* ====================================
-           星の評価
-        ==================================== */
+        textarea.memo-input {
+            min-height: 90px;
+        }
 
+        /* 星の評価 */
         .rating-area {
             display: flex;
             align-items: center;
@@ -249,10 +222,7 @@
             min-width: 65px;
         }
 
-        /* ====================================
-           写真の追加
-        ==================================== */
-
+        /* 写真の追加 */
         .photo-button {
             display: block;
             width: 100%;
@@ -300,10 +270,7 @@
             font-size: 15px;
         }
 
-        /* ====================================
-           追加ボタン
-        ==================================== */
-
+        /* 追加ボタン */
         .add-button {
             display: block;
             width: 100%;
@@ -322,14 +289,7 @@
             background-color: var(--dark-green);
         }
 
-        .add-button:active {
-            transform: scale(0.98);
-        }
-
-        /* ====================================
-           メッセージ表示
-        ==================================== */
-
+        /* メッセージ */
         .message {
             padding: 12px 15px;
             margin: 15px 0 0;
@@ -354,15 +314,39 @@
             font-size: 16px;
         }
 
-        /* ====================================
-           本棚
-        ==================================== */
+        /* 検索バー */
+        .search-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 24px;
+            padding: 18px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+        }
 
+        .search-input-wrap {
+            flex: 2 1 260px;
+        }
+
+        .search-select-wrap {
+            flex: 1 1 170px;
+        }
+
+        .search-status {
+            width: 100%;
+            font-size: 14px;
+            color: var(--sub-text);
+            margin: 0;
+        }
+
+        /* 本棚 */
         .bookshelf-heading {
             display: flex;
             align-items: center;
             gap: 18px;
-            margin-bottom: 28px;
+            margin-bottom: 22px;
         }
 
         .bookshelf-heading h2 {
@@ -380,15 +364,11 @@
 
         .book-grid {
             display: grid;
-            grid-template-columns:
-                repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
             gap: 25px;
         }
 
-        /* ====================================
-           本のカード
-        ==================================== */
-
+        /* 本のカード */
         .book-card {
             display: flex;
             flex-direction: column;
@@ -469,21 +449,43 @@
             margin-bottom: 15px;
         }
 
-        .filled-star {
-            color: var(--gold);
-        }
-
-        .empty-star {
-            color: #d9d9d2;
-        }
+        .filled-star { color: var(--gold); }
+        .empty-star { color: #d9d9d2; }
 
         .book-review {
             font-size: 17px;
             line-height: 1.9;
             white-space: pre-wrap;
             overflow-wrap: anywhere;
-            margin: 0 0 25px;
+            margin: 0 0 18px;
             flex: 1;
+        }
+
+        .book-memo {
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--sub-text);
+            background-color: #f7f6f0;
+            padding: 12px 14px;
+            border-radius: 10px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            margin: 0 0 16px;
+        }
+
+        .book-link {
+            display: inline-block;
+            margin-bottom: 18px;
+            color: var(--green);
+            font-size: 15px;
+            font-weight: bold;
+            text-decoration: none;
+            border-bottom: 1px solid var(--green);
+            align-self: flex-start;
+        }
+
+        .book-link:hover {
+            color: var(--dark-green);
         }
 
         .book-footer {
@@ -516,10 +518,7 @@
             background-color: #fcf0ef;
         }
 
-        /* ====================================
-           本がまだないとき
-        ==================================== */
-
+        /* 空の状態・読み込み中 */
         .empty-state {
             text-align: center;
             padding: 55px 20px;
@@ -529,24 +528,9 @@
             color: var(--sub-text);
         }
 
-        .empty-icon {
-            font-size: 55px;
-        }
-
-        .empty-state h3 {
-            color: var(--green);
-            font-size: 21px;
-            margin: 12px 0;
-        }
-
-        .empty-state p {
-            font-size: 16px;
-            margin: 0;
-        }
-
-        /* ====================================
-           フッター
-        ==================================== */
+        .empty-icon { font-size: 55px; }
+        .empty-state h3 { color: var(--green); font-size: 21px; margin: 12px 0; }
+        .empty-state p { font-size: 16px; margin: 0; }
 
         footer {
             color: var(--sub-text);
@@ -555,114 +539,19 @@
             font-size: 14px;
         }
 
-        /* ====================================
-           スマートフォン用
-        ==================================== */
-
         @media (max-width: 600px) {
-
-            header {
-                padding: 30px 12px;
-            }
-
-            header h1 {
-                letter-spacing: 0.04em;
-            }
-
-            header p {
-                font-size: 14px;
-            }
-
-            main {
-                width: 92%;
-                margin-top: 22px;
-            }
-
-            .form-box {
-                padding: 23px 18px;
-                border-radius: 18px;
-                margin-bottom: 38px;
-            }
-
-            .form-box h2 {
-                font-size: 23px;
-            }
-
-            .counter {
-                font-size: 17px;
-                gap: 10px;
-                padding: 15px;
-            }
-
-            .counter-number {
-                font-size: 34px;
-            }
-
-            .stars {
-                gap: 2px;
-            }
-
-            .star-button {
-                width: 44px;
-                height: 50px;
-                font-size: 39px;
-            }
-
-            .rating-text {
-                font-size: 15px;
-            }
-
-            .book-grid {
-                grid-template-columns: 1fr;
-                gap: 22px;
-            }
-
-            .book-content {
-                padding: 20px;
-            }
-
-            .book-photo {
-                height: 300px;
-            }
-
-            .book-title {
-                font-size: 22px;
-            }
-
-            .book-review {
-                font-size: 18px;
-            }
-
-            .bookshelf-heading h2 {
-                font-size: 24px;
-            }
-
-            .delete-button {
-                padding: 11px 16px;
-            }
+            header { padding: 30px 12px; }
+            main { width: 92%; margin-top: 22px; }
+            .form-box { padding: 23px 18px; border-radius: 18px; margin-bottom: 38px; }
+            .book-grid { grid-template-columns: 1fr; gap: 22px; }
+            .book-content { padding: 20px; }
+            .book-photo { height: 300px; }
+            .star-button { width: 44px; height: 50px; font-size: 39px; }
         }
-
-        @media (max-width: 350px) {
-
-            .star-button {
-                width: 39px;
-                font-size: 35px;
-            }
-
-            .form-box {
-                padding: 20px 14px;
-            }
-        }
-
     </style>
 </head>
 
 <body>
-
-    <!-- ====================================
-         ページのタイトル
-    ==================================== -->
-
     <header>
         <div class="header-icon">📚</div>
         <h1>わたしの読書ノート</h1>
@@ -670,19 +559,7 @@
     </header>
 
     <main>
-
-        <!-- 保存できない場合の注意表示 -->
-
-        <div
-            id="storageWarning"
-            class="storage-warning"
-            role="alert"
-            hidden>
-        </div>
-
-        <!-- ====================================
-             読んだ本の合計冊数
-        ==================================== -->
+        <div id="storageWarning" class="storage-warning" role="alert" hidden></div>
 
         <div class="counter">
             <span>これまでに読んだ本</span>
@@ -690,1302 +567,522 @@
             <span>冊</span>
         </div>
 
-        <!-- ====================================
-             本の入力フォーム
-        ==================================== -->
-
         <section class="form-box">
-
             <h2>✏️ 本を記録する</h2>
 
             <form id="bookForm">
-
-                <!-- 本の題名 -->
-
                 <div class="form-group">
-
-                    <label for="bookTitle" class="form-label">
-                        本の題
-                    </label>
-
-                    <input
-                        type="text"
-                        id="bookTitle"
-                        placeholder="例：星の王子さま"
-                        required>
-
+                    <label for="bookTitle" class="form-label">本の題</label>
+                    <input type="text" id="bookTitle" placeholder="例：星の王子さま" required>
                 </div>
 
-                <!-- 星の評価 -->
-
                 <div class="form-group">
-
-                    <div class="form-label" id="ratingLabel">
-                        評価
-                    </div>
-
+                    <div class="form-label" id="ratingLabel">評価</div>
                     <div class="rating-area">
-
-                        <div
-                            class="stars"
-                            role="group"
-                            aria-labelledby="ratingLabel">
-
-                            <button
-                                type="button"
-                                class="star-button"
-                                data-rating="1"
-                                aria-label="星1つ"
-                                aria-pressed="false">★</button>
-
-                            <button
-                                type="button"
-                                class="star-button"
-                                data-rating="2"
-                                aria-label="星2つ"
-                                aria-pressed="false">★</button>
-
-                            <button
-                                type="button"
-                                class="star-button"
-                                data-rating="3"
-                                aria-label="星3つ"
-                                aria-pressed="false">★</button>
-
-                            <button
-                                type="button"
-                                class="star-button"
-                                data-rating="4"
-                                aria-label="星4つ"
-                                aria-pressed="false">★</button>
-
-                            <button
-                                type="button"
-                                class="star-button"
-                                data-rating="5"
-                                aria-label="星5つ"
-                                aria-pressed="false">★</button>
-
+                        <div class="stars" role="group" aria-labelledby="ratingLabel">
+                            <button type="button" class="star-button" data-rating="1" aria-label="星1つ" aria-pressed="false">★</button>
+                            <button type="button" class="star-button" data-rating="2" aria-label="星2つ" aria-pressed="false">★</button>
+                            <button type="button" class="star-button" data-rating="3" aria-label="星3つ" aria-pressed="false">★</button>
+                            <button type="button" class="star-button" data-rating="4" aria-label="星4つ" aria-pressed="false">★</button>
+                            <button type="button" class="star-button" data-rating="5" aria-label="星5つ" aria-pressed="false">★</button>
                         </div>
-
-                        <span
-                            class="rating-text"
-                            id="ratingText"
-                            aria-live="polite">
-                            未選択
-                        </span>
-
+                        <span class="rating-text" id="ratingText" aria-live="polite">未選択</span>
                     </div>
-
                 </div>
-
-                <!-- 感想 -->
 
                 <div class="form-group">
-
-                    <label for="bookReview" class="form-label">
-                        感想
-                    </label>
-
-                    <textarea
-                        id="bookReview"
-                        placeholder="心に残った言葉や、読んで感じたことを書いてみましょう。"
-                        required></textarea>
-
+                    <label for="bookReview" class="form-label">感想</label>
+                    <textarea id="bookReview" placeholder="心に残った言葉や、読んで感じたことを書いてみましょう。" required></textarea>
                 </div>
-
-                <!-- 写真の選択 -->
 
                 <div class="form-group">
-
-                    <div class="form-label">
-                        写真
-                        <span class="optional">（任意）</span>
-                    </div>
-
-                    <button
-                        type="button"
-                        class="photo-button"
-                        id="photoButton">
-
-                        📷 写真を選ぶ
-
-                    </button>
-
-                    <input
-                        type="file"
-                        id="bookPhoto"
-                        accept="image/*"
-                        hidden>
-
-                    <p class="photo-help" id="photoHelp">
-                        本の表紙や、お気に入りの写真を1枚追加できます。
-                    </p>
-
-                    <!-- 選んだ写真のプレビュー -->
-
-                    <div
-                        class="preview-box"
-                        id="previewBox"
-                        hidden>
-
-                        <img
-                            id="photoPreview"
-                            alt="選択した写真のプレビュー">
-
-                        <button
-                            type="button"
-                            class="remove-photo"
-                            id="removePhoto">
-
-                            写真を取り消す
-
-                        </button>
-
-                    </div>
-
+                    <label for="bookUrl" class="form-label">URL <span class="optional">（任意・Amazonなど）</span></label>
+                    <input type="url" id="bookUrl" placeholder="https://www.amazon.co.jp/...">
                 </div>
 
-                <!-- 追加ボタン -->
-
-                <button
-                    type="submit"
-                    class="add-button"
-                    id="addButton"
-                    disabled>
-
-                    ＋ 本棚に追加する
-
-                </button>
-
-                <!-- 処理結果のメッセージ -->
-
-                <div
-                    class="message"
-                    id="message"
-                    role="status"
-                    aria-live="polite"
-                    hidden>
+                <div class="form-group">
+                    <label for="bookMemo" class="form-label">備考 <span class="optional">（任意）</span></label>
+                    <textarea id="bookMemo" class="memo-input" placeholder="購入場所、借りた図書館、著者名などのメモ"></textarea>
                 </div>
 
+                <div class="form-group">
+                    <div class="form-label">写真 <span class="optional">（任意）</span></div>
+                    <button type="button" class="photo-button" id="photoButton">📷 写真を選ぶ</button>
+                    <input type="file" id="bookPhoto" accept="image/*" hidden>
+                    <p class="photo-help" id="photoHelp">本の表紙や、お気に入りの写真を1枚追加できます。</p>
+
+                    <div class="preview-box" id="previewBox" hidden>
+                        <img id="photoPreview" alt="選択した写真のプレビュー">
+                        <button type="button" class="remove-photo" id="removePhoto">写真を取り消す</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="add-button" id="addButton" disabled>読み込み中…</button>
+                <div class="message" id="message" role="status" aria-live="polite" hidden></div>
             </form>
-
         </section>
 
-        <!-- ====================================
-             本棚の表示
-        ==================================== -->
-
         <section>
-
             <div class="bookshelf-heading">
                 <h2>📖 わたしの本棚</h2>
                 <div class="heading-line"></div>
             </div>
 
-            <!-- まだ本がないときに表示 -->
-
-            <div class="empty-state" id="emptyState" hidden>
-
-                <div class="empty-icon">📚</div>
-
-                <h3>まだ本がありません</h3>
-
-                <p>
-                    最初の1冊を記録してみましょう。<br>
-                    あなただけの本棚ができあがります。
-                </p>
-
+            <div class="search-box">
+                <div class="search-input-wrap">
+                    <input type="search" id="searchInput" placeholder="🔍 題名・感想・備考から検索..." aria-label="本を検索">
+                </div>
+                <div class="search-select-wrap">
+                    <select id="ratingFilter" aria-label="評価で絞り込み">
+                        <option value="all">すべての評価</option>
+                        <option value="5">★★★★★（星5）</option>
+                        <option value="4">★★★★☆（星4以上）</option>
+                        <option value="3">★★★☆☆（星3以上）</option>
+                        <option value="2">★★☆☆☆（星2以上）</option>
+                        <option value="1">★☆☆☆☆（星1以上）</option>
+                    </select>
+                </div>
+                <p class="search-status" id="searchStatus" hidden></p>
             </div>
 
-            <!-- ここに本のカードが追加されます -->
+            <div class="empty-state" id="emptyState">
+                <div class="empty-icon" id="emptyIcon">⏳</div>
+                <h3 id="emptyTitle">本棚を読み込んでいます…</h3>
+                <p id="emptyDesc">スプレッドシートから記録を取得しています。</p>
+            </div>
 
             <div class="book-grid" id="bookList"></div>
-
         </section>
-
     </main>
 
     <footer>
         わたしの読書ノート<br>
-        記録はこの端末のブラウザ内に保存されます。
+        記録はGoogleスプレッドシートとGoogleドライブに保存されます。
     </footer>
 
     <script>
-
         /* ====================================
-           必要な要素を取得
+           ★ここにGASのウェブアプリURLを貼り付けてください
         ==================================== */
+        const GAS_URL = "https://script.google.com/macros/s/AKfycbwc-gLZqiHPcy_7t1agt_Il715akGi8vqige6O12y8xsm3rFrz04UXy5K6ww5azMHJXbw/exec";
 
         const bookForm = document.getElementById("bookForm");
-
         const titleInput = document.getElementById("bookTitle");
-
         const reviewInput = document.getElementById("bookReview");
-
+        const urlInput = document.getElementById("bookUrl");
+        const memoInput = document.getElementById("bookMemo");
         const photoInput = document.getElementById("bookPhoto");
-
         const photoButton = document.getElementById("photoButton");
-
         const photoHelp = document.getElementById("photoHelp");
-
         const photoPreview = document.getElementById("photoPreview");
-
         const previewBox = document.getElementById("previewBox");
-
         const removePhotoButton = document.getElementById("removePhoto");
-
         const addButton = document.getElementById("addButton");
-
         const bookList = document.getElementById("bookList");
-
         const bookCount = document.getElementById("bookCount");
-
         const emptyState = document.getElementById("emptyState");
-
+        const emptyIcon = document.getElementById("emptyIcon");
+        const emptyTitle = document.getElementById("emptyTitle");
+        const emptyDesc = document.getElementById("emptyDesc");
         const ratingText = document.getElementById("ratingText");
-
         const starButtons = document.querySelectorAll(".star-button");
-
         const message = document.getElementById("message");
-
         const storageWarning = document.getElementById("storageWarning");
-
-
-        /* ====================================
-           記録に必要な変数
-        ==================================== */
+        const searchInput = document.getElementById("searchInput");
+        const ratingFilter = document.getElementById("ratingFilter");
+        const searchStatus = document.getElementById("searchStatus");
 
         let selectedRating = 0;
-
         let selectedPhoto = null;
-
         let books = [];
-
-        let database = null;
-
         let isReady = false;
-
         let isSaving = false;
-
         let isProcessingPhoto = false;
-
         let messageTimer = null;
-
         let photoRequestNumber = 0;
 
-
-        /* ====================================
-           メッセージを表示する
-        ==================================== */
-
         function showMessage(text, isError = false) {
-
             clearTimeout(messageTimer);
-
             message.textContent = text;
-
             message.classList.toggle("error", isError);
-
             message.hidden = false;
-
             if (!isError) {
-
-                messageTimer = setTimeout(function () {
-
-                    message.hidden = true;
-
-                }, 4000);
-
+                messageTimer = setTimeout(() => { message.hidden = true; }, 4000);
             }
-
         }
-
-
-        /* ====================================
-           ボタンの状態を更新する
-        ==================================== */
 
         function updateButtons() {
-
-            addButton.disabled =
-                !isReady || isSaving || isProcessingPhoto;
-
+            addButton.disabled = !isReady || isSaving || isProcessingPhoto;
             photoButton.disabled = isSaving;
-
             removePhotoButton.disabled = isSaving;
-
             titleInput.disabled = isSaving;
-
             reviewInput.disabled = isSaving;
-
-            starButtons.forEach(function (button) {
-
-                button.disabled = isSaving;
-
-            });
+            urlInput.disabled = isSaving;
+            memoInput.disabled = isSaving;
+            starButtons.forEach(btn => { btn.disabled = isSaving; });
 
             if (isSaving) {
-
-                addButton.textContent = "保存しています…";
-
+                addButton.textContent = "Googleに保存しています…";
             } else if (isProcessingPhoto) {
-
                 addButton.textContent = "写真を読み込んでいます…";
-
             } else if (!isReady) {
-
-                addButton.textContent = "準備しています…";
-
+                addButton.textContent = "読み込み中…";
             } else {
-
                 addButton.textContent = "＋ 本棚に追加する";
-
             }
-
         }
-
-
-        /* ====================================
-           星の評価を変更する
-        ==================================== */
 
         function updateStars(rating) {
-
             selectedRating = rating;
-
-            starButtons.forEach(function (button) {
-
-                const starNumber = Number(button.dataset.rating);
-
-                button.classList.toggle(
-                    "active",
-                    starNumber <= rating
-                );
-
-                button.setAttribute(
-                    "aria-pressed",
-                    String(starNumber === rating)
-                );
-
+            starButtons.forEach(btn => {
+                const n = Number(btn.dataset.rating);
+                btn.classList.toggle("active", n <= rating);
+                btn.setAttribute("aria-pressed", String(n === rating));
             });
-
-            if (rating === 0) {
-
-                ratingText.textContent = "未選択";
-
-            } else {
-
-                ratingText.textContent = rating + " / 5";
-
-            }
-
+            ratingText.textContent = rating === 0 ? "未選択" : rating + " / 5";
         }
 
-
-        /* 星をクリックしたとき */
-
-        starButtons.forEach(function (button) {
-
-            button.addEventListener("click", function () {
-
-                const rating = Number(button.dataset.rating);
-
-                updateStars(rating);
-
-            });
-
+        starButtons.forEach(btn => {
+            btn.addEventListener("click", () => updateStars(Number(btn.dataset.rating)));
         });
 
-
-        /* ====================================
-           写真を選択する
-        ==================================== */
-
-        photoButton.addEventListener("click", function () {
-
-            photoInput.click();
-
-        });
-
-
-        /* ====================================
-           写真を縮小して容量を抑える
-        ==================================== */
+        /* 写真処理 */
+        photoButton.addEventListener("click", () => photoInput.click());
 
         function resizePhoto(file) {
-
-            return new Promise(function (resolve, reject) {
-
+            return new Promise((resolve, reject) => {
                 const image = new Image();
-
                 const imageUrl = URL.createObjectURL(file);
-
-                image.onload = function () {
-
+                image.onload = () => {
                     URL.revokeObjectURL(imageUrl);
-
                     try {
-
                         const maxSize = 1000;
-
                         let width = image.naturalWidth;
-
                         let height = image.naturalHeight;
-
-                        if (!width || !height) {
-
-                            throw new Error("写真を読み込めません。");
-
-                        }
-
+                        if (!width || !height) throw new Error("写真を読み込めません。");
                         if (width > maxSize || height > maxSize) {
-
-                            const ratio = Math.min(
-                                maxSize / width,
-                                maxSize / height
-                            );
-
-                            width = Math.max(
-                                1,
-                                Math.round(width * ratio)
-                            );
-
-                            height = Math.max(
-                                1,
-                                Math.round(height * ratio)
-                            );
-
+                            const ratio = Math.min(maxSize / width, maxSize / height);
+                            width = Math.max(1, Math.round(width * ratio));
+                            height = Math.max(1, Math.round(height * ratio));
                         }
-
                         const canvas = document.createElement("canvas");
-
                         canvas.width = width;
-
                         canvas.height = height;
-
-                        const context = canvas.getContext("2d");
-
-                        if (!context) {
-
-                            throw new Error("写真を処理できません。");
-
-                        }
-
-                        context.fillStyle = "#ffffff";
-
-                        context.fillRect(0, 0, width, height);
-
-                        context.drawImage(
-                            image,
-                            0,
-                            0,
-                            width,
-                            height
-                        );
-
-                        const compressedPhoto = canvas.toDataURL(
-                            "image/jpeg",
-                            0.82
-                        );
-
-                        if (compressedPhoto === "data:,") {
-
-                            throw new Error("写真を変換できません。");
-
-                        }
-
-                        resolve(compressedPhoto);
-
-                    } catch (error) {
-
-                        reject(error);
-
+                        const ctx = canvas.getContext("2d");
+                        ctx.fillStyle = "#ffffff";
+                        ctx.fillRect(0, 0, width, height);
+                        ctx.drawImage(image, 0, 0, width, height);
+                        const compressed = canvas.toDataURL("image/jpeg", 0.8);
+                        if (compressed === "data:,") throw new Error("写真を変換できません。");
+                        resolve(compressed);
+                    } catch (err) {
+                        reject(err);
                     }
-
                 };
-
-                image.onerror = function () {
-
+                image.onerror = () => {
                     URL.revokeObjectURL(imageUrl);
-
                     reject(new Error("写真の読み込みに失敗しました。"));
-
                 };
-
                 image.src = imageUrl;
-
             });
-
         }
 
-
-        /* ====================================
-           写真が選ばれたときの処理
-        ==================================== */
-
-        photoInput.addEventListener("change", async function () {
-
+        photoInput.addEventListener("change", async () => {
             const file = photoInput.files[0];
-
-            if (!file) {
-
-                return;
-
-            }
-
-            const requestNumber = ++photoRequestNumber;
-
+            if (!file) return;
+            const reqNo = ++photoRequestNumber;
             selectedPhoto = null;
-
             previewBox.hidden = true;
-
             photoPreview.removeAttribute("src");
-
             message.hidden = true;
-
             isProcessingPhoto = true;
-
             photoHelp.textContent = "写真を読み込んでいます…";
-
             updateButtons();
 
             try {
-
                 if (file.type && !file.type.startsWith("image/")) {
-
                     throw new Error("画像ファイルを選択してください。");
-
                 }
-
-                const resizedPhoto = await resizePhoto(file);
-
-                if (requestNumber !== photoRequestNumber) {
-
-                    return;
-
-                }
-
-                selectedPhoto = resizedPhoto;
-
+                const resized = await resizePhoto(file);
+                if (reqNo !== photoRequestNumber) return;
+                selectedPhoto = resized;
                 photoPreview.src = selectedPhoto;
-
                 previewBox.hidden = false;
-
                 photoHelp.textContent = "写真を選択しました。";
-
-            } catch (error) {
-
-                if (requestNumber !== photoRequestNumber) {
-
-                    return;
-
-                }
-
+            } catch (err) {
+                if (reqNo !== photoRequestNumber) return;
                 photoInput.value = "";
-
-                photoHelp.textContent =
-                    "別の写真を選択してください。";
-
-                showMessage(
-                    "写真を読み込めませんでした。JPEGやPNG形式の写真をお試しください。",
-                    true
-                );
-
+                photoHelp.textContent = "別の写真を選択してください。";
+                showMessage("写真を読み込めませんでした。JPEGやPNG形式をお試しください。", true);
             } finally {
-
-                if (requestNumber === photoRequestNumber) {
-
+                if (reqNo === photoRequestNumber) {
                     isProcessingPhoto = false;
-
                     updateButtons();
-
                 }
-
             }
-
         });
 
-
-        /* ====================================
-           選択した写真を取り消す
-        ==================================== */
-
         function clearPhoto() {
-
             photoRequestNumber++;
-
             selectedPhoto = null;
-
             photoInput.value = "";
-
             photoPreview.removeAttribute("src");
-
             previewBox.hidden = true;
-
             isProcessingPhoto = false;
-
-            photoHelp.textContent =
-                "本の表紙や、お気に入りの写真を1枚追加できます。";
-
+            photoHelp.textContent = "本の表紙や、お気に入りの写真を1枚追加できます。";
             updateButtons();
-
         }
-
         removePhotoButton.addEventListener("click", clearPhoto);
 
-
-        /* ====================================
-           ブラウザ内の保存場所を準備する
-
-           IndexedDBというブラウザ標準の
-           保存機能を使います。
-        ==================================== */
-
-        function openDatabase() {
-
-            return new Promise(function (resolve, reject) {
-
-                const request = indexedDB.open(
-                    "MyReadingNotebook",
-                    1
-                );
-
-                request.onupgradeneeded = function (event) {
-
-                    const db = event.target.result;
-
-                    if (!db.objectStoreNames.contains("books")) {
-
-                        db.createObjectStore("books", {
-                            keyPath: "id"
-                        });
-
-                    }
-
-                };
-
-                request.onsuccess = function (event) {
-
-                    resolve(event.target.result);
-
-                };
-
-                request.onerror = function () {
-
-                    reject(request.error);
-
-                };
-
-                request.onblocked = function () {
-
-                    storageWarning.hidden = false;
-
-                    storageWarning.textContent =
-                        "ほかのタブでこの読書ノートを開いている場合は、閉じてください。";
-
-                };
-
-            });
-
+        /* GAS通信 */
+        async function fetchBooksFromGAS() {
+            const res = await fetch(GAS_URL);
+            if (!res.ok) throw new Error("データの読み込みに失敗しました。");
+            const data = await res.json();
+            if (data.status !== "ok") throw new Error(data.message || "読み込みエラー");
+            return data.books || [];
         }
 
-
-        /* ====================================
-           保存されている本を読み込む
-        ==================================== */
-
-        function loadBooks() {
-
-            return new Promise(function (resolve, reject) {
-
-                const transaction = database.transaction(
-                    "books",
-                    "readonly"
-                );
-
-                const store = transaction.objectStore("books");
-
-                const request = store.getAll();
-
-                request.onsuccess = function () {
-
-                    resolve(request.result);
-
-                };
-
-                request.onerror = function () {
-
-                    reject(request.error);
-
-                };
-
-                transaction.onabort = function () {
-
-                    reject(transaction.error);
-
-                };
-
+        async function postToGAS(payload) {
+            const res = await fetch(GAS_URL, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify(payload)
             });
-
+            if (!res.ok) throw new Error("通信に失敗しました。");
+            const data = await res.json();
+            if (data.status !== "ok") throw new Error(data.message || "保存エラー");
+            return data;
         }
 
-
-        /* ====================================
-           本を1冊保存する
-        ==================================== */
-
-        function saveBook(book) {
-
-            return new Promise(function (resolve, reject) {
-
-                const transaction = database.transaction(
-                    "books",
-                    "readwrite"
-                );
-
-                const store = transaction.objectStore("books");
-
-                store.add(book);
-
-                transaction.oncomplete = function () {
-
-                    resolve();
-
-                };
-
-                transaction.onabort = function () {
-
-                    reject(transaction.error);
-
-                };
-
-            });
-
-        }
-
-
-        /* ====================================
-           保存場所から本を1冊削除する
-        ==================================== */
-
-        function removeBookFromDatabase(id) {
-
-            return new Promise(function (resolve, reject) {
-
-                const transaction = database.transaction(
-                    "books",
-                    "readwrite"
-                );
-
-                const store = transaction.objectStore("books");
-
-                store.delete(id);
-
-                transaction.oncomplete = function () {
-
-                    resolve();
-
-                };
-
-                transaction.onabort = function () {
-
-                    reject(transaction.error);
-
-                };
-
-            });
-
-        }
-
-
-        /* ====================================
-           本のカードを作成する
-        ==================================== */
-
+        /* 本のカード作成 */
         function createBookCard(book) {
-
             const card = document.createElement("article");
-
             card.className = "book-card";
 
-
-            /* 写真がある場合 */
-
             if (book.photo) {
-
                 const photoBox = document.createElement("div");
-
                 photoBox.className = "book-photo";
-
-                const image = document.createElement("img");
-
-                image.src = book.photo;
-
-                image.alt = book.title + "の写真";
-
-                image.loading = "lazy";
-
-                photoBox.appendChild(image);
-
+                const img = document.createElement("img");
+                img.src = book.photo;
+                img.alt = book.title + "の写真";
+                img.loading = "lazy";
+                photoBox.appendChild(img);
                 card.appendChild(photoBox);
-
             } else {
-
-                /* 写真がない場合 */
-
                 const noPhoto = document.createElement("div");
-
                 noPhoto.className = "no-photo";
-
-                const icon = document.createElement("span");
-
-                icon.className = "no-photo-icon";
-
-                icon.textContent = "📖";
-
-                const text = document.createElement("span");
-
-                text.className = "no-photo-text";
-
-                text.textContent = "READING NOTE";
-
-                noPhoto.appendChild(icon);
-
-                noPhoto.appendChild(text);
-
+                noPhoto.innerHTML = '<span class="no-photo-icon">📖</span><span class="no-photo-text">READING NOTE</span>';
                 card.appendChild(noPhoto);
-
             }
 
-
-            /* カードの文章部分 */
-
             const content = document.createElement("div");
-
             content.className = "book-content";
 
-
-            /* 本の題名 */
-
             const title = document.createElement("h3");
-
             title.className = "book-title";
-
             title.textContent = book.title;
-
             content.appendChild(title);
 
-
-            /* 星の評価 */
-
             const rating = document.createElement("div");
-
             rating.className = "book-rating";
-
             rating.setAttribute("role", "img");
-
-            rating.setAttribute(
-                "aria-label",
-                "5段階評価で星" + book.rating + "つ"
-            );
-
-            const filledStars = document.createElement("span");
-
-            filledStars.className = "filled-star";
-
-            filledStars.textContent = "★".repeat(book.rating);
-
-            const emptyStars = document.createElement("span");
-
-            emptyStars.className = "empty-star";
-
-            emptyStars.textContent = "★".repeat(5 - book.rating);
-
-            rating.appendChild(filledStars);
-
-            rating.appendChild(emptyStars);
-
+            rating.setAttribute("aria-label", "5段階評価で星" + book.rating + "つ");
+            const filled = document.createElement("span");
+            filled.className = "filled-star";
+            filled.textContent = "★".repeat(book.rating);
+            const empty = document.createElement("span");
+            empty.className = "empty-star";
+            empty.textContent = "★".repeat(5 - book.rating);
+            rating.append(filled, empty);
             content.appendChild(rating);
 
-
-            /* 感想 */
-
             const review = document.createElement("p");
-
             review.className = "book-review";
-
             review.textContent = book.review;
-
             content.appendChild(review);
 
+            if (book.memo) {
+                const memo = document.createElement("div");
+                memo.className = "book-memo";
+                memo.textContent = "📝 " + book.memo;
+                content.appendChild(memo);
+            }
 
-            /* 記録した日付と削除ボタン */
+            if (book.url && /^https?:\/\//i.test(book.url)) {
+                const link = document.createElement("a");
+                link.className = "book-link";
+                link.href = book.url;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+                link.textContent = "🔗 本のページを見る";
+                content.appendChild(link);
+            }
 
             const footer = document.createElement("div");
-
             footer.className = "book-footer";
 
             const date = document.createElement("span");
-
             date.className = "book-date";
-
             date.textContent = "記録日 " + book.date;
 
-            const deleteButton = document.createElement("button");
-
-            deleteButton.type = "button";
-
-            deleteButton.className = "delete-button";
-
-            deleteButton.textContent = "🗑 削除";
-
-            deleteButton.setAttribute(
-                "aria-label",
-                book.title + "を削除する"
-            );
-
-            deleteButton.addEventListener(
-                "click",
-                async function () {
-
-                    deleteButton.disabled = true;
-
-                    try {
-
-                        await deleteBook(book);
-
-                    } finally {
-
-                        deleteButton.disabled = false;
-
-                    }
-
+            const deleteBtn = document.createElement("button");
+            deleteBtn.type = "button";
+            deleteBtn.className = "delete-button";
+            deleteBtn.textContent = "🗑 削除";
+            deleteBtn.addEventListener("click", async () => {
+                deleteBtn.disabled = true;
+                try {
+                    await deleteBook(book);
+                } finally {
+                    deleteBtn.disabled = false;
                 }
-            );
+            });
 
-            footer.appendChild(date);
-
-            footer.appendChild(deleteButton);
-
+            footer.append(date, deleteBtn);
             content.appendChild(footer);
-
             card.appendChild(content);
-
             return card;
-
         }
 
-
-        /* ====================================
-           本棚を画面に表示する
-        ==================================== */
-
+        /* 検索・表示 */
         function displayBooks() {
-
             bookList.replaceChildren();
-
             bookCount.textContent = books.length;
 
+            const keyword = searchInput.value.trim().toLowerCase();
+            const minRating = ratingFilter.value;
+
+            const filtered = books.filter(book => {
+                const matchKeyword = !keyword ||
+                    (book.title || "").toLowerCase().includes(keyword) ||
+                    (book.review || "").toLowerCase().includes(keyword) ||
+                    (book.memo || "").toLowerCase().includes(keyword);
+                const matchRating = minRating === "all" || book.rating >= Number(minRating);
+                return matchKeyword && matchRating;
+            });
+
+            if (keyword || minRating !== "all") {
+                searchStatus.textContent = `${books.length}冊中 ${filtered.length}冊が見つかりました`;
+                searchStatus.hidden = false;
+            } else {
+                searchStatus.hidden = true;
+            }
+
             if (books.length === 0) {
-
+                emptyIcon.textContent = "📚";
+                emptyTitle.textContent = "まだ本がありません";
+                emptyDesc.textContent = "最初の1冊を記録してみましょう。あなただけの本棚ができあがります。";
                 emptyState.hidden = false;
-
                 return;
+            }
 
+            if (filtered.length === 0) {
+                emptyIcon.textContent = "🔍";
+                emptyTitle.textContent = "条件に合う本が見つかりませんでした";
+                emptyDesc.textContent = "キーワードや星の評価を変えてお試しください。";
+                emptyState.hidden = false;
+                return;
             }
 
             emptyState.hidden = true;
-
-            /* 新しく記録した本を先に表示 */
-
-            books.sort(function (a, b) {
-
-                return b.createdAt - a.createdAt;
-
-            });
+            filtered.sort((a, b) => b.createdAt - a.createdAt);
 
             const fragment = document.createDocumentFragment();
-
-            books.forEach(function (book) {
-
-                const card = createBookCard(book);
-
-                fragment.appendChild(card);
-
-            });
-
+            filtered.forEach(book => fragment.appendChild(createBookCard(book)));
             bookList.appendChild(fragment);
-
         }
 
+        searchInput.addEventListener("input", displayBooks);
+        ratingFilter.addEventListener("change", displayBooks);
 
-        /* ====================================
-           本を追加する
-        ==================================== */
-
-        bookForm.addEventListener("submit", async function (event) {
-
+        /* 追加処理 */
+        bookForm.addEventListener("submit", async (event) => {
             event.preventDefault();
-
-            if (!isReady || isSaving || isProcessingPhoto) {
-
-                return;
-
-            }
+            if (!isReady || isSaving || isProcessingPhoto) return;
 
             const title = titleInput.value.trim();
-
             const review = reviewInput.value.trim();
+            const url = urlInput.value.trim();
+            const memo = memoInput.value.trim();
 
+            if (!title) { showMessage("本の題を入力してください。", true); titleInput.focus(); return; }
+            if (selectedRating === 0) { showMessage("星を選んで評価してください。", true); starButtons[0].focus(); return; }
+            if (!review) { showMessage("感想を入力してください。", true); reviewInput.focus(); return; }
 
-            /* 入力内容を確認する */
-
-            if (title === "") {
-
-                showMessage("本の題を入力してください。", true);
-
-                titleInput.focus();
-
-                return;
-
-            }
-
-            if (selectedRating === 0) {
-
-                showMessage("星を選んで評価してください。", true);
-
-                starButtons[0].focus();
-
-                return;
-
-            }
-
-            if (review === "") {
-
-                showMessage("感想を入力してください。", true);
-
-                reviewInput.focus();
-
-                return;
-
-            }
-
-
-            /* 今日の日付を取得 */
-
-            const today = new Date();
-
-            const dateText = today.toLocaleDateString("ja-JP", {
-
-                year: "numeric",
-
-                month: "long",
-
-                day: "numeric"
-
+            const dateText = new Date().toLocaleDateString("ja-JP", {
+                year: "numeric", month: "long", day: "numeric"
             });
 
-
-            /* 本の情報をまとめる */
-
             const newBook = {
-
-                id: Date.now().toString(36)
-                    + "-"
-                    + Math.random().toString(36).slice(2),
-
-                title: title,
-
+                id: Date.now().toString(36) + "-" + Math.random().toString(36).slice(2),
+                title,
                 rating: selectedRating,
-
-                review: review,
-
+                review,
+                url,
+                memo,
                 photo: selectedPhoto,
-
                 date: dateText,
-
                 createdAt: Date.now()
-
             };
 
             isSaving = true;
-
             updateButtons();
 
-
-            /* 保存する */
-
             try {
-
-                if (database) {
-
-                    await saveBook(newBook);
-
-                }
+                const res = await postToGAS({ action: "add", book: newBook });
+                newBook.photo = res.photoUrl || "";
+                newBook.photoFileId = res.photoFileId || "";
 
                 books.push(newBook);
-
                 displayBooks();
-
-
-                /* 入力欄を空にする */
 
                 bookForm.reset();
-
                 updateStars(0);
-
                 clearPhoto();
-
-
-                /* 完了のお知らせ */
-
-                if (database) {
-
-                    showMessage(
-                        "「" + title + "」を本棚に追加しました。"
-                    );
-
-                } else {
-
-                    showMessage(
-                        "本棚に追加しましたが、一時的な記録です。ページを閉じると消えます。",
-                        true
-                    );
-
-                }
-
-            } catch (error) {
-
-                console.error(error);
-
-                if (error && error.name === "QuotaExceededError") {
-
-                    showMessage(
-                        "保存容量が足りません。写真を取り消すか、端末の空き容量を確認してください。",
-                        true
-                    );
-
-                } else {
-
-                    showMessage(
-                        "保存できませんでした。入力内容はそのまま残しています。",
-                        true
-                    );
-
-                }
-
+                showMessage("「" + title + "」をGoogleスプレッドシートに保存しました！");
+            } catch (err) {
+                console.error(err);
+                showMessage("保存できませんでした。少し時間を置いてもう一度お試しください。", true);
             } finally {
-
                 isSaving = false;
-
                 updateButtons();
-
             }
-
         });
 
-
-        /* ====================================
-           本を1冊削除する
-        ==================================== */
-
+        /* 削除処理 */
         async function deleteBook(book) {
-
-            const confirmed = window.confirm(
-
-                "「" + book.title + "」を削除しますか？\n\n"
-                + "削除した記録は元に戻せません。"
-
-            );
-
-            if (!confirmed) {
-
+            if (!window.confirm("「" + book.title + "」を削除しますか？\nスプレッドシートとドライブの写真も削除されます。")) {
                 return;
-
             }
-
             try {
-
-                if (database) {
-
-                    await removeBookFromDatabase(book.id);
-
-                }
-
-                books = books.filter(function (item) {
-
-                    return item.id !== book.id;
-
-                });
-
+                await postToGAS({ action: "delete", id: book.id });
+                books = books.filter(item => item.id !== book.id);
                 displayBooks();
-
-            } catch (error) {
-
-                console.error(error);
-
-                window.alert(
-                    "削除できませんでした。もう一度お試しください。"
-                );
-
+            } catch (err) {
+                console.error(err);
+                window.alert("削除できませんでした。もう一度お試しください。");
             }
-
         }
 
-
-        /* ====================================
-           ページを開いたときの処理
-        ==================================== */
-
+        /* 初期読み込み */
         async function initialize() {
-
             updateButtons();
-
             try {
-
-                database = await openDatabase();
-
-                books = await loadBooks();
-
+                books = await fetchBooksFromGAS();
                 storageWarning.hidden = true;
-
-            } catch (error) {
-
-                console.error(error);
-
-                if (database) {
-
-                    database.close();
-
-                }
-
-                database = null;
-
+            } catch (err) {
+                console.error(err);
                 storageWarning.hidden = false;
-
-                storageWarning.textContent =
-                    "⚠ このブラウザでは記録の保存場所を開けませんでした。"
-                    + "現在は一時的に利用できますが、追加した記録はページを閉じると消えます。"
-                    + "以前の記録がある場合も、現在は表示できていません。";
-
+                storageWarning.textContent = "⚠ スプレッドシートの読み込みに失敗しました。GASのURL設定を確認してください。";
             }
-
-            displayBooks();
-
             isReady = true;
-
+            displayBooks();
             updateButtons();
-
         }
-
-
-        /* 読書ノートを起動 */
 
         initialize();
-
     </script>
-
 </body>
 
 </html>
