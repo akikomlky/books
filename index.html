@@ -5,11 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>わたしの読書ノート</title>
-<!-- ホーム画面アイコン＆アプリ風表示の設定 -->
+    <!-- ホーム画面アイコン＆アプリ風表示の設定 -->
     <link rel="apple-touch-icon" href="readingicon.jpeg?v=2">
-    <link rel="icon" href="readingicon.jpeg?v=2"">
+    <link rel="icon" href="readingicon.jpeg?v=2">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="読書録">
+
     <style>
         :root {
             --background: #f7f5ef;
@@ -125,12 +126,29 @@
             border-radius: 22px;
             padding: 35px;
             box-shadow: 0 5px 20px rgba(65, 65, 45, 0.06);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-box.editing {
+            border: 2px solid var(--gold);
+            box-shadow: 0 6px 24px rgba(219, 165, 52, 0.18);
         }
 
         .form-box h2 {
             color: var(--green);
             font-size: 25px;
             margin: 0 0 28px;
+            text-align: center;
+        }
+
+        .edit-banner {
+            background: #fdf6e3;
+            color: #7d5b12;
+            border: 1px solid #ebd49a;
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin-bottom: 22px;
+            font-size: 15px;
             text-align: center;
         }
 
@@ -274,7 +292,7 @@
             font-size: 15px;
         }
 
-        /* 追加ボタン */
+        /* 追加・保存・キャンセルボタン */
         .add-button {
             display: block;
             width: 100%;
@@ -291,6 +309,24 @@
 
         .add-button:hover {
             background-color: var(--dark-green);
+        }
+
+        .cancel-button {
+            display: block;
+            width: 100%;
+            margin-top: 12px;
+            border: 1.5px solid #cfcdc3;
+            border-radius: 14px;
+            background-color: white;
+            color: var(--sub-text);
+            font-size: 17px;
+            font-weight: bold;
+            padding: 13px;
+            transition: 0.2s;
+        }
+
+        .cancel-button:hover {
+            background-color: #f4f3ee;
         }
 
         /* メッセージ */
@@ -508,11 +544,30 @@
             font-size: 14px;
         }
 
+        .card-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .edit-button {
+            border: 1px solid #c4d6c7;
+            color: var(--green);
+            background-color: white;
+            padding: 9px 14px;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: 0.2s;
+        }
+
+        .edit-button:hover {
+            background-color: #eef5ef;
+        }
+
         .delete-button {
             border: 1px solid #e7ceca;
             color: var(--red);
             background-color: white;
-            padding: 9px 15px;
+            padding: 9px 14px;
             border-radius: 10px;
             font-size: 15px;
             transition: 0.2s;
@@ -571,8 +626,9 @@
             <span>冊</span>
         </div>
 
-        <section class="form-box">
-            <h2>✏️ 本を記録する</h2>
+        <section class="form-box" id="formBox">
+            <h2 id="formHeading">✏️ 本を記録する</h2>
+            <div class="edit-banner" id="editBanner" hidden></div>
 
             <form id="bookForm">
                 <div class="form-group">
@@ -622,6 +678,7 @@
                 </div>
 
                 <button type="submit" class="add-button" id="addButton" disabled>読み込み中…</button>
+                <button type="button" class="cancel-button" id="cancelEditButton" hidden>編集をキャンセル</button>
                 <div class="message" id="message" role="status" aria-live="polite" hidden></div>
             </form>
         </section>
@@ -666,10 +723,13 @@
 
     <script>
         /* ====================================
-           ★ここにGASのウェブアプリURLを貼り付けてください
+           ★ここに現在のGASのウェブアプリURLを貼り付けてください
         ==================================== */
         const GAS_URL = "https://script.google.com/macros/s/AKfycbwc-gLZqiHPcy_7t1agt_Il715akGi8vqige6O12y8xsm3rFrz04UXy5K6ww5azMHJXbw/exec";
 
+        const formBox = document.getElementById("formBox");
+        const formHeading = document.getElementById("formHeading");
+        const editBanner = document.getElementById("editBanner");
         const bookForm = document.getElementById("bookForm");
         const titleInput = document.getElementById("bookTitle");
         const reviewInput = document.getElementById("bookReview");
@@ -682,6 +742,7 @@
         const previewBox = document.getElementById("previewBox");
         const removePhotoButton = document.getElementById("removePhoto");
         const addButton = document.getElementById("addButton");
+        const cancelEditButton = document.getElementById("cancelEditButton");
         const bookList = document.getElementById("bookList");
         const bookCount = document.getElementById("bookCount");
         const emptyState = document.getElementById("emptyState");
@@ -698,6 +759,8 @@
 
         let selectedRating = 0;
         let selectedPhoto = null;
+        let isPhotoRemoved = false;
+        let editingBookId = null;
         let books = [];
         let isReady = false;
         let isSaving = false;
@@ -717,376 +780,5 @@
 
         function updateButtons() {
             addButton.disabled = !isReady || isSaving || isProcessingPhoto;
-            photoButton.disabled = isSaving;
-            removePhotoButton.disabled = isSaving;
-            titleInput.disabled = isSaving;
-            reviewInput.disabled = isSaving;
-            urlInput.disabled = isSaving;
-            memoInput.disabled = isSaving;
-            starButtons.forEach(btn => { btn.disabled = isSaving; });
-
-            if (isSaving) {
-                addButton.textContent = "Googleに保存しています…";
-            } else if (isProcessingPhoto) {
-                addButton.textContent = "写真を読み込んでいます…";
-            } else if (!isReady) {
-                addButton.textContent = "読み込み中…";
-            } else {
-                addButton.textContent = "＋ 本棚に追加する";
-            }
-        }
-
-        function updateStars(rating) {
-            selectedRating = rating;
-            starButtons.forEach(btn => {
-                const n = Number(btn.dataset.rating);
-                btn.classList.toggle("active", n <= rating);
-                btn.setAttribute("aria-pressed", String(n === rating));
-            });
-            ratingText.textContent = rating === 0 ? "未選択" : rating + " / 5";
-        }
-
-        starButtons.forEach(btn => {
-            btn.addEventListener("click", () => updateStars(Number(btn.dataset.rating)));
-        });
-
-        /* 写真処理 */
-        photoButton.addEventListener("click", () => photoInput.click());
-
-        function resizePhoto(file) {
-            return new Promise((resolve, reject) => {
-                const image = new Image();
-                const imageUrl = URL.createObjectURL(file);
-                image.onload = () => {
-                    URL.revokeObjectURL(imageUrl);
-                    try {
-                        const maxSize = 1000;
-                        let width = image.naturalWidth;
-                        let height = image.naturalHeight;
-                        if (!width || !height) throw new Error("写真を読み込めません。");
-                        if (width > maxSize || height > maxSize) {
-                            const ratio = Math.min(maxSize / width, maxSize / height);
-                            width = Math.max(1, Math.round(width * ratio));
-                            height = Math.max(1, Math.round(height * ratio));
-                        }
-                        const canvas = document.createElement("canvas");
-                        canvas.width = width;
-                        canvas.height = height;
-                        const ctx = canvas.getContext("2d");
-                        ctx.fillStyle = "#ffffff";
-                        ctx.fillRect(0, 0, width, height);
-                        ctx.drawImage(image, 0, 0, width, height);
-                        const compressed = canvas.toDataURL("image/jpeg", 0.8);
-                        if (compressed === "data:,") throw new Error("写真を変換できません。");
-                        resolve(compressed);
-                    } catch (err) {
-                        reject(err);
-                    }
-                };
-                image.onerror = () => {
-                    URL.revokeObjectURL(imageUrl);
-                    reject(new Error("写真の読み込みに失敗しました。"));
-                };
-                image.src = imageUrl;
-            });
-        }
-
-        photoInput.addEventListener("change", async () => {
-            const file = photoInput.files[0];
-            if (!file) return;
-            const reqNo = ++photoRequestNumber;
-            selectedPhoto = null;
-            previewBox.hidden = true;
-            photoPreview.removeAttribute("src");
-            message.hidden = true;
-            isProcessingPhoto = true;
-            photoHelp.textContent = "写真を読み込んでいます…";
-            updateButtons();
-
-            try {
-                if (file.type && !file.type.startsWith("image/")) {
-                    throw new Error("画像ファイルを選択してください。");
-                }
-                const resized = await resizePhoto(file);
-                if (reqNo !== photoRequestNumber) return;
-                selectedPhoto = resized;
-                photoPreview.src = selectedPhoto;
-                previewBox.hidden = false;
-                photoHelp.textContent = "写真を選択しました。";
-            } catch (err) {
-                if (reqNo !== photoRequestNumber) return;
-                photoInput.value = "";
-                photoHelp.textContent = "別の写真を選択してください。";
-                showMessage("写真を読み込めませんでした。JPEGやPNG形式をお試しください。", true);
-            } finally {
-                if (reqNo === photoRequestNumber) {
-                    isProcessingPhoto = false;
-                    updateButtons();
-                }
-            }
-        });
-
-        function clearPhoto() {
-            photoRequestNumber++;
-            selectedPhoto = null;
-            photoInput.value = "";
-            photoPreview.removeAttribute("src");
-            previewBox.hidden = true;
-            isProcessingPhoto = false;
-            photoHelp.textContent = "本の表紙や、お気に入りの写真を1枚追加できます。";
-            updateButtons();
-        }
-        removePhotoButton.addEventListener("click", clearPhoto);
-
-        /* GAS通信 */
-        async function fetchBooksFromGAS() {
-            const res = await fetch(GAS_URL);
-            if (!res.ok) throw new Error("データの読み込みに失敗しました。");
-            const data = await res.json();
-            if (data.status !== "ok") throw new Error(data.message || "読み込みエラー");
-            return data.books || [];
-        }
-
-        async function postToGAS(payload) {
-            const res = await fetch(GAS_URL, {
-                method: "POST",
-                headers: { "Content-Type": "text/plain;charset=utf-8" },
-                body: JSON.stringify(payload)
-            });
-            if (!res.ok) throw new Error("通信に失敗しました。");
-            const data = await res.json();
-            if (data.status !== "ok") throw new Error(data.message || "保存エラー");
-            return data;
-        }
-
-        /* 本のカード作成 */
-        function createBookCard(book) {
-            const card = document.createElement("article");
-            card.className = "book-card";
-
-            if (book.photo) {
-                const photoBox = document.createElement("div");
-                photoBox.className = "book-photo";
-                const img = document.createElement("img");
-                img.src = book.photo;
-                img.alt = book.title + "の写真";
-                img.loading = "lazy";
-                photoBox.appendChild(img);
-                card.appendChild(photoBox);
-            } else {
-                const noPhoto = document.createElement("div");
-                noPhoto.className = "no-photo";
-                noPhoto.innerHTML = '<span class="no-photo-icon">📖</span><span class="no-photo-text">READING NOTE</span>';
-                card.appendChild(noPhoto);
-            }
-
-            const content = document.createElement("div");
-            content.className = "book-content";
-
-            const title = document.createElement("h3");
-            title.className = "book-title";
-            title.textContent = book.title;
-            content.appendChild(title);
-
-            const rating = document.createElement("div");
-            rating.className = "book-rating";
-            rating.setAttribute("role", "img");
-            rating.setAttribute("aria-label", "5段階評価で星" + book.rating + "つ");
-            const filled = document.createElement("span");
-            filled.className = "filled-star";
-            filled.textContent = "★".repeat(book.rating);
-            const empty = document.createElement("span");
-            empty.className = "empty-star";
-            empty.textContent = "★".repeat(5 - book.rating);
-            rating.append(filled, empty);
-            content.appendChild(rating);
-
-            const review = document.createElement("p");
-            review.className = "book-review";
-            review.textContent = book.review;
-            content.appendChild(review);
-
-            if (book.memo) {
-                const memo = document.createElement("div");
-                memo.className = "book-memo";
-                memo.textContent = "📝 " + book.memo;
-                content.appendChild(memo);
-            }
-
-            if (book.url && /^https?:\/\//i.test(book.url)) {
-                const link = document.createElement("a");
-                link.className = "book-link";
-                link.href = book.url;
-                link.target = "_blank";
-                link.rel = "noopener noreferrer";
-                link.textContent = "🔗 本のページを見る";
-                content.appendChild(link);
-            }
-
-            const footer = document.createElement("div");
-            footer.className = "book-footer";
-
-            const date = document.createElement("span");
-            date.className = "book-date";
-            date.textContent = "記録日 " + book.date;
-
-            const deleteBtn = document.createElement("button");
-            deleteBtn.type = "button";
-            deleteBtn.className = "delete-button";
-            deleteBtn.textContent = "🗑 削除";
-            deleteBtn.addEventListener("click", async () => {
-                deleteBtn.disabled = true;
-                try {
-                    await deleteBook(book);
-                } finally {
-                    deleteBtn.disabled = false;
-                }
-            });
-
-            footer.append(date, deleteBtn);
-            content.appendChild(footer);
-            card.appendChild(content);
-            return card;
-        }
-
-        /* 検索・表示 */
-        function displayBooks() {
-            bookList.replaceChildren();
-            bookCount.textContent = books.length;
-
-            const keyword = searchInput.value.trim().toLowerCase();
-            const minRating = ratingFilter.value;
-
-            const filtered = books.filter(book => {
-                const matchKeyword = !keyword ||
-                    (book.title || "").toLowerCase().includes(keyword) ||
-                    (book.review || "").toLowerCase().includes(keyword) ||
-                    (book.memo || "").toLowerCase().includes(keyword);
-                const matchRating = minRating === "all" || book.rating >= Number(minRating);
-                return matchKeyword && matchRating;
-            });
-
-            if (keyword || minRating !== "all") {
-                searchStatus.textContent = `${books.length}冊中 ${filtered.length}冊が見つかりました`;
-                searchStatus.hidden = false;
-            } else {
-                searchStatus.hidden = true;
-            }
-
-            if (books.length === 0) {
-                emptyIcon.textContent = "📚";
-                emptyTitle.textContent = "まだ本がありません";
-                emptyDesc.textContent = "最初の1冊を記録してみましょう。あなただけの本棚ができあがります。";
-                emptyState.hidden = false;
-                return;
-            }
-
-            if (filtered.length === 0) {
-                emptyIcon.textContent = "🔍";
-                emptyTitle.textContent = "条件に合う本が見つかりませんでした";
-                emptyDesc.textContent = "キーワードや星の評価を変えてお試しください。";
-                emptyState.hidden = false;
-                return;
-            }
-
-            emptyState.hidden = true;
-            filtered.sort((a, b) => b.createdAt - a.createdAt);
-
-            const fragment = document.createDocumentFragment();
-            filtered.forEach(book => fragment.appendChild(createBookCard(book)));
-            bookList.appendChild(fragment);
-        }
-
-        searchInput.addEventListener("input", displayBooks);
-        ratingFilter.addEventListener("change", displayBooks);
-
-        /* 追加処理 */
-        bookForm.addEventListener("submit", async (event) => {
-            event.preventDefault();
-            if (!isReady || isSaving || isProcessingPhoto) return;
-
-            const title = titleInput.value.trim();
-            const review = reviewInput.value.trim();
-            const url = urlInput.value.trim();
-            const memo = memoInput.value.trim();
-
-            if (!title) { showMessage("本の題を入力してください。", true); titleInput.focus(); return; }
-            if (selectedRating === 0) { showMessage("星を選んで評価してください。", true); starButtons[0].focus(); return; }
-            if (!review) { showMessage("感想を入力してください。", true); reviewInput.focus(); return; }
-
-            const dateText = new Date().toLocaleDateString("ja-JP", {
-                year: "numeric", month: "long", day: "numeric"
-            });
-
-            const newBook = {
-                id: Date.now().toString(36) + "-" + Math.random().toString(36).slice(2),
-                title,
-                rating: selectedRating,
-                review,
-                url,
-                memo,
-                photo: selectedPhoto,
-                date: dateText,
-                createdAt: Date.now()
-            };
-
-            isSaving = true;
-            updateButtons();
-
-            try {
-                const res = await postToGAS({ action: "add", book: newBook });
-                newBook.photo = res.photoUrl || "";
-                newBook.photoFileId = res.photoFileId || "";
-
-                books.push(newBook);
-                displayBooks();
-
-                bookForm.reset();
-                updateStars(0);
-                clearPhoto();
-                showMessage("「" + title + "」をGoogleスプレッドシートに保存しました！");
-            } catch (err) {
-                console.error(err);
-                showMessage("保存できませんでした。少し時間を置いてもう一度お試しください。", true);
-            } finally {
-                isSaving = false;
-                updateButtons();
-            }
-        });
-
-        /* 削除処理 */
-        async function deleteBook(book) {
-            if (!window.confirm("「" + book.title + "」を削除しますか？\nスプレッドシートとドライブの写真も削除されます。")) {
-                return;
-            }
-            try {
-                await postToGAS({ action: "delete", id: book.id });
-                books = books.filter(item => item.id !== book.id);
-                displayBooks();
-            } catch (err) {
-                console.error(err);
-                window.alert("削除できませんでした。もう一度お試しください。");
-            }
-        }
-
-        /* 初期読み込み */
-        async function initialize() {
-            updateButtons();
-            try {
-                books = await fetchBooksFromGAS();
-                storageWarning.hidden = true;
-            } catch (err) {
-                console.error(err);
-                storageWarning.hidden = false;
-                storageWarning.textContent = "⚠ スプレッドシートの読み込みに失敗しました。GASのURL設定を確認してください。";
-            }
-            isReady = true;
-            displayBooks();
-            updateButtons();
-        }
-
-        initialize();
-    </script>
-</body>
-
-</html>
+            cancelEditButton.disabled = isSaving;
+            photo
